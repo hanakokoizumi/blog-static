@@ -4,7 +4,7 @@
         <title>Hanako Blog</title>
         <link>https://hanako.me/</link>
         <description>Hanako 的小自留地～</description>
-        <lastBuildDate>Sun, 08 Nov 2026 16:06:20 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 08:12:39 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Next.js + feed</generator>
         <language>zh-CN</language>
@@ -1150,6 +1150,1386 @@ if &#39;flag&#39; in data:
             <category>信息安全</category>
             <category>Hackergame</category>
             <enclosure url="https://hanako.me/content-assets/hackergame-2022/Untitled.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Ubuntu 20.04 能识别摄像头却无法使用]]></title>
+            <link>https://hanako.me/posts/ubuntu-2004-webcam/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/ubuntu-2004-webcam/</guid>
+            <pubDate>Thu, 11 Nov 2021 16:00:00 GMT</pubDate>
+            <description><![CDATA[lsusb 和 lshw 都能看到摄像头，浏览器里却用不了。记录调整设备权限前后的变化。]]></description>
+            <content:encoded><![CDATA[<p><code>lsusb</code> 和 <code>sudo lshw</code> 可看到摄像头。</p>
+<p>修复摄像头设备权限即可。老 Ubuntu 了。</p>
+<p>用 <code>ls -l /dev/video*</code> 查看权限如下。</p>
+<pre><code class="language-text">crw-rw----+ 1 root video 81, 0 11月 12 23:35 /dev/video0
+crw-rw----+ 1 root video 81, 1 11月 12 23:35 /dev/video1
+</code></pre>
+<p>当时执行了这两条命令。</p>
+<pre><code class="language-bash">sudo chown root:video /dev/video*
+sudo chmod 666 /dev/video*
+</code></pre>
+<p>打开浏览器测试，可以识别了。修复后权限如下。</p>
+<pre><code class="language-text">crw-rw-rw-+ 1 root video 81, 0 11月 12 23:35 /dev/video0
+crw-rw-rw-+ 1 root video 81, 1 11月 12 23:35 /dev/video1
+</code></pre>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>Ubuntu</category>
+            <category>Linux</category>
+        </item>
+        <item>
+            <title><![CDATA[Hackergame 2021 Writeup]]></title>
+            <link>https://hanako.me/posts/hackergame-2021/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/hackergame-2021/</guid>
+            <pubDate>Fri, 29 Oct 2021 16:00:00 GMT</pubDate>
+            <description><![CDATA[第一次参加 Hackergame，记下卖瓜、透明的文件、马赛克，还有那道只差最后一步的 Micro World。]]></description>
+            <content:encoded><![CDATA[<p>今年是本菜鸡第一次参加CTF，本人学的不是信息安全专业，因此对大多数CTF没什么兴趣。</p>
+<p>参加本次<a href="http://hack.lug.ustc.edu.cn/">Hackergame</a>是因为挺喜欢 <a href="http://lug.ustc.edu.cn/">USTCLUG</a> 的氛围，所以来随便<del>卷一卷</del>（不是</p>
+<p><img src="/content-assets/hackergame-2021/score.webp" alt="2300 分，排名第 102 名，共 2677 人"></p>
+<p><del>我记得我最高的时候是84名，深深地体会到了卷王的厉害</del></p>
+<p>对于我这种信息安全外行来说，这个成绩可能还算不错的样子，就是有一道题差点做出来<del>没错就差最后一步了</del>，如果我做出来的话，完全可以上榜单的……没事，反正第一次不熟练是正常的，反正分数和第100名是一样的，不用后悔，明年再战</p>
+<p>不用后悔对吧</p>
+<p>不用后悔的</p>
+<p>……</p>
+<p><strong><del>呜啊哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇哇</del></strong></p>
+<h2>签到</h2>
+<p>签到题没什么好说的，Unix时间戳贴到URL里rua一把就完事了。</p>
+<h2>进制十六——参上</h2>
+<p>遮了明文却没遮住16进制部分，用WinHex(Windows)或者UltraEdit(Windows/macOS)<del>甚至Python/JavaScript</del>输入相应的16进制部分即得到结果。</p>
+<p><img src="/content-assets/hackergame-2021/hex.webp" alt="十六进制数据与对应的明文"></p>
+<h2>去吧！追寻自由的电波</h2>
+<p>无线电是吧，Google“无线电 区分字符串中读音相近的字母”找到单词表。</p>
+<p><img src="/content-assets/hackergame-2021/alphabet.webp" alt="北约音标字母表"></p>
+<p>当时这道题难了我好久，用macOS IINA降速失真严重，用Firefox降速总有听不清的单词，最后忍着安装用不到的软件的悲痛上了上次用还是高一时的Adobe Audition，降速+降调</p>
+<p>这次算是清晰了，不过第5个单词和最后一个单词听了半天，怀疑这个词真的在单词表里面吗？</p>
+<p>干脆掏出Google翻译语音识别这个单词——还真TM不在单词表里面</p>
+<p><img src="/content-assets/hackergame-2021/bracket.webp" alt="Google 翻译识别出的单词 bracket"></p>
+<p><del>对不起，是我英语太烂了</del></p>
+<h2>猫咪问答 Pro Max</h2>
+<p><del>紧跟时事是吧</del></p>
+<p><del>不知道你们这个猫咪问答炼丹性能能不能和M1 Max有得一拼</del></p>
+<blockquote>
+<p>2017 年，中科大信息安全俱乐部（SEC@USTC）并入中科大 Linux 用户协会（USTCLUG）。目前，信息安全俱乐部的域名（sec.ustc.edu.cn）已经无法访问，但你能找到信息安全俱乐部的社团章程在哪一天的会员代表大会上通过的吗？</p>
+</blockquote>
+<blockquote>
+<p>提示：输入格式为 YYYYMMDD，如 20211023。请不要回答 “能” 或者 “不能”。</p>
+</blockquote>
+<p><code>sec.ustc.edu.cn</code>已经挂了，搜索<code>site:lug.ustc.edu.cn</code>可以找到LUG官网的存档，但是所有的链接已经被替换为<code>archive.org</code>的链接。</p>
+<p>点击首页，点击<code>信息安全俱乐部社团章程</code>，找到日期。</p>
+<p><img src="/content-assets/hackergame-2021/charter.webp" alt="信息安全俱乐部社团章程通过日期"></p>
+<blockquote>
+<p>中国科学技术大学 Linux 用户协会在近五年多少次被评为校五星级社团？</p>
+</blockquote>
+<blockquote>
+<p>提示：是一个非负整数。</p>
+</blockquote>
+<p>点击LUG官网——了解更多，找到可能是答案的内容：</p>
+<p><strong>为了表彰其出色表现，协会于 2011 年 5 月被评为中国科学技术大学优秀学生社团，于 2012 年 5 月、2013 年 5 月及 2014 年 5 月分别被评为中国科学技术大学四星级学生社团，并于 2015 年 5 月、2017 年 7 月、2018 年 9 月、2019 年 8 月及 2020 年 9 月被评为中国科学技术大学五星级学生社团。</strong></p>
+<p>今年是2021年，填了4，答案错误。我当时怀疑是后面的答案出了问题，试了好几次，最后随便试了一下5，过了；后来我听说USTCLUG在2021年也被评选为五星社团了。</p>
+<blockquote>
+<p>中国科学技术大学 Linux 用户协会位于西区图书馆的活动室门口的牌子上“LUG @ USTC”下方的小字是？</p>
+</blockquote>
+<blockquote>
+<p>提示：正确答案的长度为 27，注意大小写。</p>
+</blockquote>
+<p>考不上科大的菜逼当然是找图了。Google一下USTCLUG找到图：</p>
+<p><img src="/content-assets/hackergame-2021/library.webp" alt="搜索结果里的活动室照片"></p>
+<p><img src="/content-assets/hackergame-2021/sign.webp" alt="活动室门口的牌子"></p>
+<blockquote>
+<p>在 SIGBOVIK 2021 的一篇关于二进制 Newcomb-Benford 定律的论文中，作者一共展示了多少个数据集对其理论结果进行验证？</p>
+</blockquote>
+<blockquote>
+<p>提示：是一个非负整数。</p>
+</blockquote>
+<p>Google搜索<code>Newcomb-Benford SIGBOVIK 2021</code>找到<a href="http://sigbovik.org/2021/proceedings.pdf">论文合集</a>，搜索<code>Newcomb-Benford</code>找到相应的论文。</p>
+<p><img src="/content-assets/hackergame-2021/paper.webp" alt="论文标题和第一个图表"></p>
+<p>可见共有14个图表，第一个图表为作者引用之前的结果，并非用于对其理论结果进行验证，故为13。</p>
+<blockquote>
+<p>不严格遵循协议规范的操作着实令人生厌，好在 IETF 于 2021 年成立了 Protocol Police 以监督并惩戒所有违背 RFC 文档的行为个体。假如你发现了某位同学可能违反了协议规范，根据 Protocol Police 相关文档中规定的举报方法，你应该将你的举报信发往何处？</p>
+</blockquote>
+<blockquote>
+<p>提示：正确答案的长度为 9。</p>
+</blockquote>
+<p>Google一下<code>Protocol Police</code>找到<a href="https://www.rfc-editor.org/rfc/rfc8962.html">RFC 8962 Establishing the Protocol Police</a>，阅读后找到答案：</p>
+<blockquote>
+<p>Reporting Offenses
+Send all your reports of possible violations and all tips about wrongdoing to /dev/null. The Protocol Police are listening and will take care of it.</p>
+</blockquote>
+<h2>卖瓜</h2>
+<blockquote>
+<p>有一个人前来买瓜。你拥有以下物品：</p>
+</blockquote>
+<blockquote>
+<p>一个大棚，里面有许多 6 斤一个的瓜和许多 9 斤一个的瓜。</p>
+</blockquote>
+<blockquote>
+<p>一个电子秤（最开始是空的）；</p>
+</blockquote>
+<blockquote>
+<p>你的任务是在电子秤上称出刚好 20 斤的瓜。</p>
+</blockquote>
+<p>正常肯定是不行的，尝试输个n个9成功使其溢出：</p>
+<p><img src="/content-assets/hackergame-2021/scale.webp" alt="电子秤显示负数"></p>
+<p>先给它加到比较小的数：</p>
+<p><img src="/content-assets/hackergame-2021/weight.webp" alt="调整后的电子秤读数"></p>
+<p>然后随便排列组合一下，给它加到20：</p>
+<p><img src="/content-assets/hackergame-2021/melons.webp" alt="电子秤读数回到 20 斤"></p>
+<h2>透明的文件</h2>
+<blockquote>
+<p>一个透明的文件，用于在终端中展示一个五颜六色的 flag。 可能是在 cmd.exe</p>
+</blockquote>
+<blockquote>
+<p>等劣质终端中被长期使用的原因，这个文件失去了一些重要成分，变成了一堆乱码，也不会再显示出 flag 了。</p>
+</blockquote>
+<blockquote>
+<p>注意：flag内部的字符全部为小写字母。</p>
+</blockquote>
+<p>这个转义总感觉很眼熟，Google搜索<code>[39m 转义</code>知道此乃<code>ANSI转义序列</code>，文件里的一堆空格是它输出的字符。说了cmd不能识别这种转义，反正我用的macOS（不是Mac），不慌。</p>
+<p>将<code>[</code>替换为<code>\033[</code>，因为空格看不清所以替换为方块<code>█</code>，输出即可。</p>
+<p>记得最后暂停一下，否则会被清除。</p>
+<pre><code class="language-python">file = &#39;./transparent-2.txt&#39;
+with open(file, &#39;r&#39;) as f:
+    data = f.read()
+data2 = data.replace(&#39;[&#39;, &#39;\033[&#39;)
+data2 = data2.replace(&#39; &#39;, &#39;█&#39;)
+print(data2)
+input()
+</code></pre>
+<p><img src="/content-assets/hackergame-2021/ansi.webp" alt="终端显示的彩色字符"></p>
+<h2>旅行照片</h2>
+<p>和猫咪问答一样，又是社工题。</p>
+<p>看到KFC，Google一下<code>KFC 海边</code>搜图，找到秦皇岛新澳海底世界KFC。</p>
+<p><del>听说有人打电话给这家KFC了，甚至还有人打给EXIF信息上的电话，结果接电话的是科大保卫处</del></p>
+<p>知道了具体的KFC就很容易找到电话号码了，至于旁边的几个字稍微翻一翻也可以找到，4、5题搞定。</p>
+<p>至于前三道选择题，我用我毕生所学的初中地理知识无解，反正是静态资源+base64文件名，暴力解决。</p>
+<h2>FLAG 助力大红包</h2>
+<p>题目要求所有的/8段IP都轮一遍，这按正常方法显然是不行的，就算你在科大校内可以拿到10.0.0.0/8，那无效地址0.0.0.0/8，环回地址127.0.0.0/8，广播地址255.0.0.0/8怎么办对吧</p>
+<p>这道题最后靠 HTTP 请求头过了。</p>
+<h2>Amnesia 轻度失忆</h2>
+<p><del>重度失忆不会，没学过汇编</del></p>
+<p>编译后 ELF 文件的 .data 和 .rodata 段会被清零，那我们不从这里拿字符串不就行了</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+int main(){
+    putchar(&#39;H&#39;);
+    putchar(&#39;e&#39;);
+    putchar(&#39;l&#39;);
+    putchar(&#39;l&#39;);
+    putchar(&#39;o&#39;);
+    putchar(&#39;,&#39;);
+    putchar(&#39; &#39;);
+    putchar(&#39;W&#39;);
+    putchar(&#39;o&#39;);
+    putchar(&#39;r&#39;);
+    putchar(&#39;l&#39;);
+    putchar(&#39;d&#39;);
+    putchar(&#39;!&#39;);
+}
+</code></pre>
+<h2>图之上的信息</h2>
+<p>GraphQL？我以前还真没有听说过这个技术栈。笔记部分用的是 GraphQL 接口，最后在这道题的用户数据里找到了 flag。</p>
+<p><img src="/content-assets/hackergame-2021/graphql.webp" alt="赛题中的 GraphQL 接口"></p>
+<p><img src="/content-assets/hackergame-2021/types.webp" alt="赛题请求中的类型信息"></p>
+<p><img src="/content-assets/hackergame-2021/fields.webp" alt="赛题的用户字段"></p>
+<p><img src="/content-assets/hackergame-2021/test-query.webp" alt="赛题中的示例查询"></p>
+<p><img src="/content-assets/hackergame-2021/response.webp" alt="题目返回的 flag"></p>
+<h2>加密的U盘</h2>
+<p>LUKS的原理是使用masterkey加密内容，之后再使用passphrase加密masterkey，而修改passphrase并不会修改masterkey。操作环境为 Ubuntu 20.04.5 LTS。</p>
+<h2>Micro World</h2>
+<p><strong>注意：这里的解法不是完整的解法。</strong></p>
+<p>没错，我开头说的差点做出来的题就是这一题！明明已经把源码逆向出来了，然而终究还是被出题人预判了……经验不足，明年再……<strong><del>呜哇啊啊啊啊啊啊啊啊啊啊啊啊啊我的300分啊啊啊有了这300分不就进前80了啊啊啊</del></strong></p>
+<p>本人exe逆向零基础，试图用IDA Pro逆向失败，索性摆烂，掏出<del>超清一亿像素60fps丝滑录像照亮你的美</del>小米10Pro准备录下开头美好的flag。</p>
+<p>flag没录到<del>开头那特么是个什么玩意</del>，但是当我仔细翻看录像时，发现了新大陆：</p>
+<p><img src="/content-assets/hackergame-2021/pygame.webp" alt="录像里一闪而过的 pygame 窗口"></p>
+<p>pygame是吧？那八成用的pyinstaller打包，上<a href="https://github.com/extremecoders-re/pyinstxtractor">pyinstxtractor</a>，得到2.pyc，然后网上随便找个pyc反编译，得到python源码。</p>
+<p>然后欣喜地运行，结果初始画面和手机录到的并没有什么区别，改了配色还是没看出什么玄机</p>
+<p><img src="/content-assets/hackergame-2021/particles.webp" alt="Micro World 的粒子初始位置"></p>
+<p>试了半天找不出flag来……</p>
+<p>根据<a href="https://github.com/USTC-Hackergame/hackergame2021-writeups/blob/master/official/Micro%20World/README.md">官方解法</a>，将vx和vy置相反数可以使粒子反向运动获得flag。<del>我为什么没想到<strong>啊啊啊</strong>我还是太嫩了</del></p>
+<h2>马赛克</h2>
+<p>下载生成马赛克的源码，看到马赛克是通过将块内的所有像素取均值得到的。通过最外层露出来的不完整像素可解得马赛克块的部分像素；并且马赛克块内像素的均值已知，接下来不断地去碰撞即可。我的代码没有对可能存在的多种情况进行处理，而是直接加入队尾后跳过；理论上可以通过递归的方式获得完整的二维码，但是反正二维码一般有容错机制，商业二维码扫描库也支持自动纠错，扫得出来就懒得折腾了。最终剩余154个马赛克块未解开，微信扫码获得flag。</p>
+<pre><code class="language-python">import numpy as np
+from PIL import Image
+import queue
+
+X, Y = 103, 137 # 纵向x，横向y
+N = 20 # 马赛克块数，NxN
+BOX_SIZE = 23 # 马赛克块边长
+PIXEL_SIZE = 11 # 二维码像素边长
+
+# 打开图片
+img = Image.open(&#39;./pixelated_qrcode.bmp&#39;)
+arr = np.asarray(img)
+
+def get_color(x, y):
+    &#39;&#39;&#39;
+    根据已有颜色判断该方格原有颜色
+    若为黑色0返回1，白色255返回0，未知返回-1
+    &#39;&#39;&#39;
+    pixel_x = int(x / PIXEL_SIZE) * PIXEL_SIZE
+    pixel_y = int(y / PIXEL_SIZE) * PIXEL_SIZE
+    pixels = arr[pixel_x:pixel_x+PIXEL_SIZE, pixel_y:pixel_y+PIXEL_SIZE]
+    for _y in pixels:
+        for color in _y:
+            if color == 0:
+                return 1
+            elif color == 255:
+                return 0
+    return -1
+
+def divide_by_pixels(x, y) -&gt; tuple[int, int, int, int]:
+    &#39;&#39;&#39;
+    根据二维码像素切割马赛克块
+    &#39;&#39;&#39;
+    if x &lt; X or y &lt; Y:
+        return False
+    block_x = int((x - X) / BOX_SIZE) * BOX_SIZE + X # 马赛克块位置
+    block_y = int((y - Y) / BOX_SIZE) * BOX_SIZE + Y
+    pixel0_x = int(block_x / PIXEL_SIZE) * PIXEL_SIZE # 二维码像素起始位置
+    pixel0_y = int(block_y / PIXEL_SIZE) * PIXEL_SIZE
+    pixel1_x = pixel0_x # 二维码像素x向最大位置
+    while True:
+        pixel1_x += PIXEL_SIZE
+        if pixel1_x &gt;= block_x + BOX_SIZE:
+            break
+    pixel1_y = pixel0_y # 二维码像素y向最大位置
+    while True:
+        pixel1_y+= PIXEL_SIZE
+        if pixel1_y &gt;= block_y + BOX_SIZE:
+            break
+    result = [
+        ((max(x1, block_x), max(y1, block_y)),
+        (
+            min(x1 + PIXEL_SIZE, block_x + BOX_SIZE),
+            min(y1 + PIXEL_SIZE, block_y + BOX_SIZE))
+        )
+        for x1 in map(
+            lambda x: pixel0_x + PIXEL_SIZE * x,
+            range(0, int((pixel1_x - pixel0_x) / PIXEL_SIZE))
+        )
+        for y1 in map(
+            lambda y: pixel0_y + PIXEL_SIZE * y,
+            range(0, int((pixel1_y - pixel0_y) / PIXEL_SIZE))
+        )
+    ]
+    return result
+
+def gen_possibility(length):
+    &#39;&#39;&#39;
+    返回所有可能性
+    &#39;&#39;&#39;
+    return [[int(i) for i in list(&#39;{:b}&#39;.format(n).rjust(length, &#39;0&#39;))] for n in range(0, 2 ** length)]
+
+def avgs(parts):
+    &#39;&#39;&#39;
+    计算在所有可能性下的均值
+    &#39;&#39;&#39;
+    n = len(parts)
+    poss = gen_possibility(n)
+    result = []
+    for s in poss:
+        all_sum = sum(
+            [(x2 - x1) * (y2 - y1) * (0 if s[i] else 255)
+                for i,((x1,y1),(x2,y2)) in enumerate(parts)]
+        )
+        avg = all_sum / (BOX_SIZE ** 2)
+        result.append((s, avg))
+    return result
+
+def possibilities(parts, known, target):
+    &#39;&#39;&#39;
+    获取所有符合条件的可能性
+    &#39;&#39;&#39;
+    print(known)
+    all_poss = [poss for poss, avg in avgs(parts) if int(avg) == target]
+    result = []
+    for poss in all_poss:
+        available = True
+        for n, i in enumerate(known):
+            if i == -1:
+                continue
+            if i != poss[n]:
+                available = False
+                break
+        if available:
+            result.append(poss)
+    return result
+
+def main():
+    &#39;&#39;&#39;
+    主程序
+    &#39;&#39;&#39;
+    q = queue.Queue()
+    for item in [(nx, ny) for nx in range(0, N) for ny in range(0, N)]:
+        q.put(item)
+    while True:
+        if q.qsize() == 0:
+            break
+        nx, ny = q.get()
+        print(f&#39;current: {nx}, {ny}, {q.qsize()}&#39;)
+        if q.qsize() == 154:
+            Image.fromarray(arr).save(&#39;./result.png&#39;)
+            exit(0)
+        block_x = X + BOX_SIZE * nx
+        block_y = Y + BOX_SIZE * ny
+        parts = divide_by_pixels(block_x, block_y)
+        colors = [get_color(x1, y1) for (x1, y1), _ in parts]
+        poss = possibilities(parts, colors, arr[block_x, block_y])
+        if len(poss) != 1:
+            q.put((nx, ny))
+            continue
+        poss = poss[0]
+        for n, i in enumerate(poss):
+            (x1, y1), (x2, y2) = parts[n]
+            if i == 1:
+                arr[x1:x2, y1:y2] = 0
+            elif i == 0:
+                arr[x1:x2, y1:y2] = 255
+            else:
+                raise Exception
+                Image.fromarray(arr).show()
+                exit(0)
+    Image.fromarray(arr).show()
+
+if __name__ == &#39;__main__&#39;:
+    main()
+</code></pre>
+<p><img src="/content-assets/hackergame-2021/mosaic.webp" alt="还原部分马赛克后的赛题二维码"></p>
+<h2>总结</h2>
+<p><del>这次Hackergame题目印刷清晰，手感舒适；厨房阿姨态度和蔼，瓜非常好吃；flag比pdd好拼，一点也不难；总体来说感觉很不错，明年再来。</del></p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>CTF</category>
+            <category>信息安全</category>
+            <category>Hackergame</category>
+            <enclosure url="https://hanako.me/content-assets/hackergame-2021/score.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[NixOS 中的 VMware 客户机工具]]></title>
+            <link>https://hanako.me/posts/nixos-open-vm-tools/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/nixos-open-vm-tools/</guid>
+            <pubDate>Sun, 26 Sep 2021 16:00:00 GMT</pubDate>
+            <description><![CDATA[在 configuration.nix 中启用 VMware 客户机服务并应用配置。]]></description>
+            <content:encoded><![CDATA[<ol>
+<li>在 <code>configuration.nix</code> 添加 <code>open-vm-tools</code> 软件包。</li>
+<li>在 <code>configuration.nix</code> 添加 <code>virtualisation.vmware.guest.enable = true;</code>。</li>
+<li>运行 <code>nixos-rebuild switch</code> 应用更改，无需重启，立即生效。</li>
+</ol>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>NixOS</category>
+            <category>VMware</category>
+        </item>
+        <item>
+            <title><![CDATA[在 macOS 上编译 OpenPose 的一次记录]]></title>
+            <link>https://hanako.me/posts/macos-openpose/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/macos-openpose/</guid>
+            <pubDate>Thu, 02 Sep 2021 16:00:00 GMT</pubDate>
+            <description><![CDATA[在 macOS 上编译 OpenPose，安装 Python 库，用 CPU_ONLY 模式跑了一遍视频示例。]]></description>
+            <content:encoded><![CDATA[<p>做项目要用，装一个咯。</p>
+<p>这里的配置是安装 Python 库并使用 <code>CPU_ONLY</code> 模式。</p>
+<p>改天看看怎么启用 OpenCL 吧。虽然估计这破核显快不到哪去。</p>
+<h2>克隆 OpenPose 仓库及 Caffe、pybind11、模型</h2>
+<pre><code class="language-bash">git clone https://github.com/CMU-Perceptual-Computing-Lab/openpose.git
+cd openpose/3rdparty
+git clone https://github.com/CMU-Perceptual-Computing-Lab/caffe.git
+git clone https://github.com/pybind/pybind11.git
+cd ../models
+./getModels.sh
+</code></pre>
+<h2>安装依赖</h2>
+<p>先安装 brew，不知道怎么安装的请自行搜索。</p>
+<pre><code class="language-bash">cd ..
+./scripts/osx/install_deps.sh
+</code></pre>
+<h2>安装 cmake_gui</h2>
+<pre><code class="language-bash">brew install brew-cask-completion # 如果已安装brew cask则跳过此步骤
+brew install --cask cmake
+</code></pre>
+<h2>编译</h2>
+<ol>
+<li>启动台中找到 CMake，source code 选 openpose 根目录，build binaries 则选 openpose 下的 build 目录。若 build 目录不存在则自己建一个。</li>
+<li>点击 Configure，如果有红色高亮项目出现就多点几次，直到不出现为止。</li>
+<li>勾选 <code>BUILD_PYTHON</code>，重复配置。</li>
+<li>点击 Generate，多点几次。</li>
+<li>在 build 目录下，执行以下命令开始编译。</li>
+</ol>
+<pre><code class="language-bash">make -j`sysctl -n hw.logicalcpu`
+</code></pre>
+<p><img src="/content-assets/macos-openpose/build.webp" alt="终端中 OpenPose 各编译目标已完成"></p>
+<h2>运行示例</h2>
+<p>返回根目录，在根目录运行示例。</p>
+<ul>
+<li>C++ 示例位于 <code>openpose/build/examples/tutorial_api_cpp</code>。</li>
+<li>Python 示例位于 <code>openpose/build/examples/tutorial_api_python</code>。</li>
+</ul>
+<pre><code class="language-bash"># 该命令需在openpose根目录运行
+./build/examples/openpose/openpose.bin --video examples/media/video.avi
+# 该命令依赖opencv-python(cv2)，请先安装
+python ./build/examples/tutorial_api_python/01_body_from_image.py
+</code></pre>
+<p><img src="/content-assets/macos-openpose/video.webp" alt="OpenPose 识别示例视频中行人的骨架"></p>
+<p><img src="/content-assets/macos-openpose/output.webp" alt="CPU 模式启动示例时的终端输出"></p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>macOS</category>
+            <category>OpenPose</category>
+            <category>Python</category>
+            <enclosure url="https://hanako.me/content-assets/macos-openpose/build.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[一次 Android 模块的状态展示实验]]></title>
+            <link>https://hanako.me/posts/xposed-module-status/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/xposed-module-status/</guid>
+            <pubDate>Fri, 28 May 2021 16:00:00 GMT</pubDate>
+            <description><![CDATA[用 Kotlin 在自己的模块里显示启用状态，对比启用前后的提示文字。]]></description>
+            <content:encoded><![CDATA[<p>作为一个 Xposed 模块，检测自身是否启用显然是最基础的功能了。本教程使用 Kotlin，Java 应该差不多。</p>
+<p>原理是 Hook 自身，修改状态语以提示用户。</p>
+<p>在准备显示启用状态的 Activity 中定义函数 <code>isEnabled</code>。</p>
+<pre><code class="language-kotlin">fun isEnabled(): String{
+    return &quot;模块未启用！&quot;
+}
+</code></pre>
+<p>创建窗口时将状态文本控件的值设为 <code>isEnabled</code> 函数的返回值。</p>
+<pre><code class="language-kotlin">// 假设已经定义名为status的TextView控件并创建ViewBinding
+binding.status.text = isEnabled()
+</code></pre>
+<p>在 Hook 函数中修改 <code>isEnabled</code> 函数的返回值。</p>
+<pre><code class="language-kotlin">public class Hook: IXposedHookLoadPackage{
+    override fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam?){
+        when(lpparam?.packageName){
+            &quot;com.example.xposed.module&quot; -&gt; { // 将这里的包名更改为自己的xposed模块
+                val clazz = lpparam.classLoader?.loadClass(&quot;com.example.xposed.module.MainActivity&quot;) // 将这里的Activity名称更改为显示状态的Activity名称
+                XposedHelpers.findAndHookMethod(clazz, &quot;isEnabled&quot;, object : XC_MethodHook() {
+                    override fun beforeHookedMethod(param: MethodHookParam?) {
+                        super.beforeHookedMethod(param)
+                    }
+                    override fun afterHookedMethod(param: MethodHookParam?) {
+                        param?.result = &quot;模块已启用！&quot;
+                    }
+                })
+            }
+        }
+    }
+}
+</code></pre>
+<h2>效果图</h2>
+<p>未启用时</p>
+<p><img src="/content-assets/xposed-module-status/disabled.webp" alt="状态文本显示模块未启用"></p>
+<p>已启用时</p>
+<p><img src="/content-assets/xposed-module-status/enabled.webp" alt="状态文本显示模块已启用"></p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>编程笔记</category>
+            <category>Kotlin</category>
+            <category>Android</category>
+            <category>Xposed</category>
+            <enclosure url="https://hanako.me/content-assets/xposed-module-status/disabled.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[Kotlin 十六进制字符串与字节数组互转]]></title>
+            <link>https://hanako.me/posts/kotlin-hex-bytearray/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/kotlin-hex-bytearray/</guid>
+            <pubDate>Mon, 22 Feb 2021 16:00:00 GMT</pubDate>
+            <description><![CDATA[用两个十六进制字符表示一个字节，处理 Byte 的符号位和不足两位时的前导零。]]></description>
+            <content:encoded><![CDATA[<pre><code class="language-kotlin">object HexUtils {
+    fun hexStringToBytes(hexString: String?): ByteArray? {
+        @Suppress(&quot;NAME_SHADOWING&quot;)
+        var hexString = hexString
+        if (hexString == null || hexString == &quot;&quot;) {
+            return null
+        }
+        hexString = hexString.toUpperCase()
+        val length = hexString.length / 2
+        val hexChars = hexString.toCharArray()
+        val data = ByteArray(length)
+        for (i in 0 until length) {
+            val pos = i * 2
+            data[i] = (charToByte(hexChars[pos]).toInt() shl 4 or charToByte(hexChars[pos + 1]).toInt()).toByte()
+        }
+        return data
+    }
+
+    fun bytesToHexString(src: ByteArray?): String? {
+        val stringBuilder = StringBuilder(&quot;&quot;)
+        if (src == null || src.isEmpty()) {
+            return null
+        }
+        for (element in src) {
+            val v = element.toInt() and 0xFF
+            val hv = Integer.toHexString(v)
+            if (hv.length &lt; 2) {
+                stringBuilder.append(0)
+            }
+            stringBuilder.append(hv)
+        }
+        return stringBuilder.toString()
+    }
+
+    private fun charToByte(c: Char): Byte {
+        return &quot;0123456789ABCDEF&quot;.indexOf(c).toByte()
+    }
+}
+</code></pre>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>编程笔记</category>
+            <category>Kotlin</category>
+            <category>编码</category>
+        </item>
+        <item>
+            <title><![CDATA[ThinkPHP 6 的 404 页面与异常处理]]></title>
+            <link>https://hanako.me/posts/thinkphp-6-error-pages/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/thinkphp-6-error-pages/</guid>
+            <pubDate>Sat, 09 Jan 2021 16:00:00 GMT</pubDate>
+            <description><![CDATA[找不到控制器时，分别用 http_exception_template 和 ExceptionHandle 自定义错误页。]]></description>
+            <content:encoded><![CDATA[<p>默认情况下，TP6 开启调试模式时，试图访问一个不存在的控制器会返回以下页面。</p>
+<p><img src="/content-assets/thinkphp-6-error-pages/debug.webp" alt="开启调试时的 HttpException 页面"></p>
+<p>如果你没有打开调试模式就长这样。</p>
+<p><img src="/content-assets/thinkphp-6-error-pages/production.webp" alt="关闭调试后显示的方法不存在提示"></p>
+<p>一般情况下，「找不到控制器」对于用户来说就是 404 找不到页面，并且在调试模式没有关闭时容易泄露服务器信息。</p>
+<h2>http_exception_template（仅适用于部署模式）</h2>
+<p>ThinkPHP 自带了 <code>http_exception_template</code> 配置，用于设置抛出 HTTP 错误时使用的模板文件。</p>
+<p>优点是配置简单。缺点是仅适用于部署模式，各个错误码需单独设置。</p>
+<p>在 <code>app.php</code> 内添加以下内容。</p>
+<pre><code class="language-php">&#39;http_exception_template&#39;    =&gt;  [
+    // 404
+    404 =&gt; \think\facade\App::getRootPath().&#39;404.html&#39;,
+    //getRootPath为获取项目根目录，可根据实际情况修改
+    // 其他错误码
+    401 =&gt; \think\facade\App::getRootPath().&#39;401.html&#39;,
+]
+</code></pre>
+<h2>ExceptionHandle</h2>
+<p><code>ExceptionHandle.php</code> 中预置了异常处理类，只需捕获 <code>HttpException</code> 异常即可返回各个页面的错误码。</p>
+<p>在 <code>ExceptionHandle.php</code> 自带的 <code>return parent::render($request, $e);</code> 下方添加以下内容。</p>
+<pre><code class="language-php">if($e instanceof HttpException){
+    return response(&quot;网页错误：&quot;.$e-&gt;getStatusCode(), $e-&gt;getStatusCode());
+}
+</code></pre>
+<p>其中 <code>response</code> 助手函数的第一个参数为返回的页面内容，可自行修改或套模板。</p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>编程笔记</category>
+            <category>ThinkPHP</category>
+            <category>PHP</category>
+            <enclosure url="https://hanako.me/content-assets/thinkphp-6-error-pages/debug.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[旧版 Kotlin 编译器的 JDK 警告]]></title>
+            <link>https://hanako.me/posts/kotlinc-jdk-warning/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/kotlinc-jdk-warning/</guid>
+            <pubDate>Fri, 25 Dec 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[在 Windows 10 和 JDK 14 上，用同一段 Hello World 对比修改 kotlinc.bat 前后的输出。]]></description>
+            <content:encoded><![CDATA[<p>在 JDK 14.0.2 和 Windows 10 下使用 <code>kotlinc</code> 时，会看到这么一条警告。</p>
+<pre><code class="language-text">Java HotSpot(TM) 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+</code></pre>
+<p>原来是旧版编译器的启动脚本还在用 JDK 13 就已经弃用的参数。</p>
+<ol>
+<li>找到 <code>kotlinc</code> 所在的 <code>bin</code> 目录。</li>
+<li>备份 <code>kotlinc.bat</code>。</li>
+<li>用文本编辑器打开 <code>kotlinc.bat</code>，找到下面这一行。</li>
+</ol>
+<pre><code class="language-bat">&quot;%_JAVACMD%&quot; %JAVA_OPTS% -noverify -cp &quot;%_KOTLIN_HOME%\lib\kotlin-preloader.jar&quot; ^
+</code></pre>
+<p>删去其中的 <code>-noverify</code>，就变成了这样。</p>
+<pre><code class="language-bat">&quot;%_JAVACMD%&quot; %JAVA_OPTS% -cp &quot;%_KOTLIN_HOME%\lib\kotlin-preloader.jar&quot; ^
+</code></pre>
+<p>保存，再运行一次，警告就消失了。</p>
+<p><img src="/content-assets/kotlinc-jdk-warning/warning.webp" alt="修改前后的编译输出，两次都打印了 Hello World"></p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>编程笔记</category>
+            <category>Kotlin</category>
+            <category>JDK</category>
+            <category>Windows</category>
+            <enclosure url="https://hanako.me/content-assets/kotlinc-jdk-warning/warning.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[JavaScript 生成连续整数数组]]></title>
+            <link>https://hanako.me/posts/javascript-range/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/javascript-range/</guid>
+            <pubDate>Wed, 04 Nov 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[用 apply、展开语法和 keys 写出三种生成连续整数数组的方法。]]></description>
+            <content:encoded><![CDATA[<pre><code class="language-javascript">// 第一种方法
+Array.apply(null, {length: 10}).map((item, idx) =&gt; idx)
+// 第二种方法
+[...new Array(10)].map((item, idx) =&gt; idx)
+// 第三种方法
+[...new Array(10).keys()]
+</code></pre>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>编程笔记</category>
+            <category>JavaScript</category>
+            <category>ES6</category>
+        </item>
+        <item>
+            <title><![CDATA[按各位数字之和排序]]></title>
+            <link>https://hanako.me/posts/digit-sum-sort/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/digit-sum-sort/</guid>
+            <pubDate>Thu, 29 Oct 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[用 C 把正整数和各位数字之和放在同一行，再用冒泡排序交换整行。]]></description>
+            <content:encoded><![CDATA[<p><img src="/content-assets/digit-sum-sort/exercise.webp" alt="数字排序题目、输入格式及样例"></p>
+<pre><code class="language-c">/*
+ * @Description: 给定n个正整数，根据各位数字之和从小到大进行排序。
+ * @version: 0.1
+ * @Author: Hanako
+ * @Date: 2020-10-30 18:13:00
+ * @LastEditors: Hanako
+ * @LastEditTime: 2020-10-30 18:59:20
+ * @Blog: https://hanako.me/
+ */
+
+#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+void bubble_sort(int arr[][2], int len) { //冒泡排序
+    int i, j, temp[2];
+    for (i = 0; i &lt; len - 1; i++)
+        for (j = 0; j &lt; len - 1 - i; j++)
+            if (arr[j][1] &gt; arr[j + 1][1]) {
+                temp[0] = arr[j][0];
+                temp[1] = arr[j][1];
+                arr[j][0] = arr[j + 1][0];
+                arr[j][1] = arr[j + 1][1];
+                arr[j + 1][0] = temp[0];
+                arr[j + 1][1] = temp[1];
+            }
+}
+int main(){
+    int n,a[1000][2];
+    scanf(&quot;%d&quot;, &amp;n);
+    for (int i = 1; i &lt;= n;i++){
+        scanf(&quot;%d&quot;, &amp;a[i][0]);
+        a[i][1] = 0;
+        for (int j = 1; j &lt;= 1 + (int)log10(a[i][0]); j++){
+            a[i][1] += a[i][0] / (int)pow(10, j - 1) % 10;
+        }
+    }
+    bubble_sort(a, n + 1);
+    for (int i = 1; i &lt;= n;i++){
+        printf(&quot;%d %d\n&quot;, a[i][0], a[i][1]);
+    }
+    return 0;
+}
+</code></pre>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>编程笔记</category>
+            <category>C</category>
+            <category>排序</category>
+            <enclosure url="https://hanako.me/content-assets/digit-sum-sort/exercise.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[给 KaiOS 写一个网络客户端的经历]]></title>
+            <link>https://hanako.me/posts/kaios-network-client/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/kaios-network-client/</guid>
+            <pubDate>Sat, 22 Aug 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[给 KaiOS 写了个 Shadowsocks 客户端。第一版只有安装、启动、停止三个按钮，连配置都不会保存。]]></description>
+            <content:encoded><![CDATA[<h2>这个客户端能做什么</h2>
+<p>我给 KaiOS 设备写了一个第三方 Shadowsocks 客户端。当时还是 0.1 版本，只有最基础的安装配置服务、启动服务、停止服务三种功能。甚至连配置数据保存功能都没有啊蛤蛤蛤，但我后续可能会完善的！</p>
+<p><img src="/content-assets/kaios-network-client/client.webp" alt="KaiOS 上的客户端界面和安装服务、启动、停止三个按钮"></p>
+<h2>当时怎么用</h2>
+<ol>
+<li>使用 OmniSD、WebIDE 或 GerdaPkg 把客户端安装到 KaiOS 设备上。</li>
+<li>用 Wallace 或 Wallace Toolbox 取得设备的 Root 权限。</li>
+<li>打开客户端，安装服务。</li>
+<li>点击启动服务，输入服务器地址、端口、密码和加密模式。加密模式用小写，单词之间用横杠 <code>-</code>，别写成下划线 <code>_</code>。</li>
+</ol>
+<p>测试版偶尔没能自动启用代理。当时我会到 Wallace Toolbox 里看一下，手动把本机代理设为 <code>127.0.0.1</code>，端口 <code>1081</code>。</p>
+<p>停止服务既可以在客户端里操作，也可以用 Wallace Toolbox。如果停掉服务后浏览器还在报「无法连接代理服务器」，就回到 Wallace Toolbox 里把代理也关掉。</p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>KaiOS</category>
+            <category>Shadowsocks</category>
+            <enclosure url="https://hanako.me/content-assets/kaios-network-client/client.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[在资源管理器里打开 Windows Terminal]]></title>
+            <link>https://hanako.me/posts/windows-terminal-explorer/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/windows-terminal-explorer/</guid>
+            <pubDate>Tue, 18 Aug 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[在目录背景的右键菜单里加上「使用 Windows Terminal 打开」。]]></description>
+            <content:encoded><![CDATA[<p>将以下注册表文件导入注册表。</p>
+<pre><code class="language-text">Windows Registry Editor Version 5.00
+
+[HKEY_CLASSES_ROOT\Directory\Background\shell\WindowsTerminal]
+@=&quot;使用 Windows &amp;Terminal 打开&quot;
+
+[HKEY_CLASSES_ROOT\Directory\Background\shell\WindowsTerminal\command]
+@=&quot;C:\\Users\\***（你的用户名称）***\\AppData\\Local\\Microsoft\\WindowsApps\\wt.exe -d \&quot;%V\&quot;&quot;
+</code></pre>
+<p>应用后即可见到效果。</p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>Windows</category>
+            <category>Windows Terminal</category>
+        </item>
+        <item>
+            <title><![CDATA[像用浏览器一样操作 Windows Terminal]]></title>
+            <link>https://hanako.me/posts/windows-terminal-keybindings/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/windows-terminal-keybindings/</guid>
+            <pubDate>Mon, 17 Aug 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[给 Windows Terminal 配一套熟悉的快捷键，用 Ctrl + T 新建标签页，用 Ctrl + Tab 切换。]]></description>
+            <content:encoded><![CDATA[<p>本配置清单支持的快捷键有</p>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ctrl + C</td>
+<td>复制</td>
+</tr>
+<tr>
+<td>Ctrl + V</td>
+<td>粘贴</td>
+</tr>
+<tr>
+<td>Ctrl + F</td>
+<td>查找</td>
+</tr>
+<tr>
+<td>Ctrl + W</td>
+<td>关闭</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>全屏</td>
+</tr>
+<tr>
+<td>Ctrl + T</td>
+<td>新建选项卡</td>
+</tr>
+<tr>
+<td>Ctrl + Shift + T</td>
+<td>新建窗格</td>
+</tr>
+<tr>
+<td>Ctrl + Tab</td>
+<td>向后切换选项卡</td>
+</tr>
+<tr>
+<td>Ctrl + Shift + Tab</td>
+<td>向前切换选项卡</td>
+</tr>
+<tr>
+<td>Ctrl + Shift + O</td>
+<td>打开下拉栏（收藏夹）</td>
+</tr>
+</tbody></table>
+<p><img src="/content-assets/windows-terminal-keybindings/menu.webp" alt="Windows Terminal 下拉菜单中的设置入口"></p>
+<p>Windows Terminal → 下拉菜单 → 设置，或直接按 <code>Ctrl + ,</code> 打开设置文件，将 <code>keybindings</code> 后中括号内的所有内容全部删除，更换为下面的内容。</p>
+<pre><code class="language-jsonc">{ &quot;command&quot;: {&quot;action&quot;: &quot;copy&quot;, &quot;singleLine&quot;: false }, &quot;keys&quot;: &quot;ctrl+c&quot; },
+{ &quot;command&quot;: &quot;paste&quot;, &quot;keys&quot;: &quot;ctrl+v&quot; },
+{ &quot;command&quot;: &quot;find&quot;, &quot;keys&quot;: &quot;ctrl+f&quot; },
+//{ &quot;command&quot;: &quot;closeTab&quot;,&quot;keys&quot; :&quot;ctrl+w&quot;}, //直接关闭选项卡
+{ &quot;command&quot;: &quot;closePane&quot;, &quot;keys&quot;: &quot;ctrl+w&quot; } //关闭窗格，无窗格时关闭选项卡
+{ &quot;command&quot;: &quot;toggleFullscreen&quot;, &quot;keys&quot;: &quot;f11&quot; },
+{ &quot;command&quot;: &quot;newTab&quot;, &quot;keys&quot;: &quot;ctrl+t&quot;},
+{ &quot;command&quot;: &quot;nextTab&quot;, &quot;keys&quot;: &quot;ctrl+tab&quot; },
+{ &quot;command&quot;: &quot;prevTab&quot;, &quot;keys&quot;: &quot;ctrl+shift+tab&quot; },
+{ &quot;command&quot;: &quot;openNewTabDropdown&quot;, &quot;keys&quot;: &quot;ctrl+shift+o&quot; },
+{ &quot;command&quot;: { &quot;action&quot;: &quot;splitPane&quot;, &quot;split&quot;: &quot;auto&quot;, &quot;splitMode&quot;: &quot;duplicate&quot; }, &quot;keys&quot;: &quot;ctrl+shift+t&quot; }
+</code></pre>
+<p>保存即可。</p>
+<p>小 Tip，<code>Win + R</code> 输入 <code>wt</code> 即可启动 Windows Terminal，是不是很快捷～</p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>Windows</category>
+            <category>Windows Terminal</category>
+            <enclosure url="https://hanako.me/content-assets/windows-terminal-keybindings/menu.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[在 VMware 里装 Windows 2000，卡在了哪一步]]></title>
+            <link>https://hanako.me/posts/vmware-windows-2000-tools/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/vmware-windows-2000-tools/</guid>
+            <pubDate>Sun, 16 Aug 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[在 Windows 2000 里装 VMware Tools，一路回退，直到我认真读了报错里的 KB835732。]]></description>
+            <content:encoded><![CDATA[<p>闲来无事在 VMware 虚拟机上安装 Win2000，全屏 + 自由拉伸 + 独占模式，啊，仿佛成为了 1999 年就拥有电脑的富豪（大雾</p>
+<p>（那个时候的电脑哪有这么轻薄啊</p>
+<p><img src="/content-assets/vmware-windows-2000-tools/boot.webp" alt="笔记本电脑全屏显示 Windows 2000 Professional 启动画面"></p>
+<p>然而不愉快的是安装 VMware Tools 时出现了这么个玩意。</p>
+<p><img src="/content-assets/vmware-windows-2000-tools/runtime.webp" alt="安装程序无法安装 Microsoft Runtime DLL，提示参阅 KB835732"></p>
+<p>网上教程曰，按 <code>Win + R</code> 运行 <code>%temp%</code>，打开名字里带一串 GUID 和 <code>setup</code> 的目录，双击 VMware Tools 安装。</p>
+<p><img src="/content-assets/vmware-windows-2000-tools/temp.webp" alt="临时目录里的安装文件夹"></p>
+<p><img src="/content-assets/vmware-windows-2000-tools/installer.webp" alt="文件夹中的 VMware Tools 安装程序"></p>
+<p>结果好家伙，装了好久给我来个回退！回退！</p>
+<p>好嘛，你图里给了个 KB 号我就去查，然后下载然后安装然后重启然后可以然后愉快地玩耍了……</p>
+<p>关键是把 <strong>32 位的 KB835732 补丁装在 Win2000 客户机里</strong>。当时可以通过网络、ISO、U 盘或者挂载虚拟硬盘等方式把文件送进去。</p>
+<p>配套的是 VMware Tools for Windows 2000/XP，镜像放在 VMware Workstation 或 Player 根目录下。</p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>VMware</category>
+            <category>Windows 2000</category>
+            <enclosure url="https://hanako.me/content-assets/vmware-windows-2000-tools/boot.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[从运行窗口启动 VS Code 后留下的命令窗口]]></title>
+            <link>https://hanako.me/posts/vscode-run-window/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/vscode-run-window/</guid>
+            <pubDate>Fri, 14 Aug 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[Windows 10 下按 Win + R 输入 code，如何让 VS Code 启动时少开一个黑窗口。]]></description>
+            <content:encoded><![CDATA[<p>在 Windows 系统下，VS Code 在安装时默认已被加入 PATH 环境变量豪华午餐，按 <code>Windows + R</code> 键，输入 <code>code</code> 回车即可快速运行 VS Code。但是启动时会弹出一个黑色的 cmd 命令行窗口且无法关闭。</p>
+<p>本人环境为 Windows 10 2004。</p>
+<ol>
+<li>开始菜单 → Visual Studio Code → 右键 → 更多 → 打开文件位置。</li>
+</ol>
+<p><img src="/content-assets/vscode-run-window/start-menu.webp" alt="从开始菜单打开 Visual Studio Code 的文件位置"></p>
+<ol start="2">
+<li>弹窗 → Visual Studio Code → 右键 → 打开文件所在的位置。右键菜单无此选项的同学可以从「属性」进入「打开文件所在的位置」。</li>
+</ol>
+<p><img src="/content-assets/vscode-run-window/shortcut.webp" alt="从快捷方式打开程序所在的位置"></p>
+<ol start="3">
+<li>进入 <code>bin</code> 目录，将 <code>code.cmd</code> 更名为 <code>code_bak.cmd</code>。</li>
+<li>返回上一个目录，按住 Alt 键将 <code>Code.exe</code> 拖入 <code>bin</code> 目录中。</li>
+<li>返回 <code>bin</code> 目录，将刚刚创建的 <code>Code.exe</code> 快捷方式更名为 <code>code</code>。</li>
+<li>按 <code>Win + R</code> 输入 <code>code</code> 回车测试效果，发现黑色窗口消失了！</li>
+</ol>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>Windows</category>
+            <category>VS Code</category>
+            <enclosure url="https://hanako.me/content-assets/vscode-run-window/start-menu.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[PHP 中一维数组的并集]]></title>
+            <link>https://hanako.me/posts/php-array-union/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/php-array-union/</guid>
+            <pubDate>Sun, 09 Aug 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[用 array_flip、array_merge 和 array_keys 取多个一维数组的并集。]]></description>
+            <content:encoded><![CDATA[<p><code>array_merge</code> 只能生成有键名的数组的并集，因此自己写了一个用于生成无键名数组并集的函数。</p>
+<pre><code class="language-php">&lt;?php
+    /*
+     * 函数：array_union($arg1,$arg2,...)
+     * 描述：取无键名一维数组并集
+     * 作者：Hanako
+    */
+    function array_union(){
+        $args = func_get_args();
+        $response = [];
+        foreach($args as $arg){
+            $res = array_flip($response);
+            $arg = array_flip($arg);
+            $response = array_merge($res,$arg);
+            $response = array_keys($response);
+        }
+        return $response;
+    }
+</code></pre>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>编程笔记</category>
+            <category>PHP</category>
+        </item>
+        <item>
+            <title><![CDATA[ThinkPHP 6 的 Session 配置]]></title>
+            <link>https://hanako.me/posts/thinkphp-6-session/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/thinkphp-6-session/</guid>
+            <pubDate>Mon, 03 Aug 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[启用 SessionInit 中间件，配置会话名称、有效时间和前缀。]]></description>
+            <content:encoded><![CDATA[<h2>启用 Session 中间件</h2>
+<p>项目目录 <code>/app/middleware.php</code>，将 <code>\think\middleware\SessionInit::class</code> 一行取消注释。</p>
+<h2>配置 Session</h2>
+<p>项目目录 <code>/config/session.php</code></p>
+<pre><code class="language-php">&lt;?php
+// +----------------------------------------------------------------------
+// | 会话设置
+// +----------------------------------------------------------------------
+
+return [
+    // session name
+    &#39;name&#39;           =&gt; &#39;PHPSESSID&#39;,
+    // SESSION_ID的提交变量,解决flash上传跨域
+    &#39;var_session_id&#39; =&gt; &#39;&#39;,
+    // 驱动方式 支持file cache
+    &#39;type&#39;           =&gt; &#39;file&#39;,
+    // 存储连接标识 当type使用cache的时候有效
+    &#39;store&#39;          =&gt; null,
+    // 过期时间
+    &#39;expire&#39;         =&gt; 1440,
+    // 前缀
+    &#39;prefix&#39;         =&gt; &#39;php_&#39;,
+];
+</code></pre>
+<ul>
+<li><code>name</code> 为 Session 名称。</li>
+<li><code>expire</code> 为 Session 有效时间，以秒为单位。</li>
+<li><code>prefix</code> 为 Session 前缀，用以区分同域名不同应用。</li>
+</ul>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>编程笔记</category>
+            <category>ThinkPHP</category>
+            <category>PHP</category>
+        </item>
+        <item>
+            <title><![CDATA[在老款红米上体验 Android 10]]></title>
+            <link>https://hanako.me/posts/redmi-2-android-10/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/redmi-2-android-10/</guid>
+            <pubDate>Sun, 26 Jul 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[28 块淘来的红米 2，居然能跑 Android 10。顺手记下当时用的 Magisk、Riru 和 EdXposed 版本。]]></description>
+            <content:encoded><![CDATA[<p>学 Android 开发中，觉得频繁~~插♂拔♂~~容易损伤我心爱的米 10 Pro 的龙体，于是闲鱼 28 块淘了个红米 2 刷了安卓 10。</p>
+<p>说实话，这东西能刷安卓 10 我是真没想到。</p>
+<p>当时用的是 LineageOS 17，配套的几个包记在这里。</p>
+<ul>
+<li>Magisk 20（包含 Magisk Manager）</li>
+<li>Riru（EdXposed 的依赖，需要先刷）</li>
+<li>EdXposed 4.5.7 YAHFA（另有 SandHook 版）</li>
+<li>EdXposed Manager（需自行安装）</li>
+</ul>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>Android</category>
+            <category>LineageOS</category>
+        </item>
+        <item>
+            <title><![CDATA[一次 MySQL 字段类型转换报错]]></title>
+            <link>https://hanako.me/posts/mysql-timestamp-length/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/mysql-timestamp-length/</guid>
+            <pubDate>Thu, 16 Jul 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[从 int 换到 timestamp 时报了 1064，找了半天保留字，最后才注意到表单里的 11。]]></description>
+            <content:encoded><![CDATA[<p>今天把 MySQL 的数据类型从 <code>int</code> 改为 <code>timestamp</code> 的时候遇到了以下错误。</p>
+<pre><code class="language-text">#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near &#39;(11) NOT NULL&#39; at line 1
+</code></pre>
+<p>网上教程都说我在名称里使用了保留字，可是我翻来覆去看了半天——不可能有保留字啊！</p>
+<p>直到我看到了 11……</p>
+<p><img src="/content-assets/mysql-timestamp-length/field-length.webp" alt="原来 INT 字段的长度栏里还留着 11"></p>
+<p>类型换了，表单里的长度还在。把原来 <code>int(11)</code> 留下来的 11 删掉，再提交就好了。</p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>编程笔记</category>
+            <category>MySQL</category>
+            <enclosure url="https://hanako.me/content-assets/mysql-timestamp-length/field-length.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[用 PHP 实现 Base16 与 Base32]]></title>
+            <link>https://hanako.me/posts/php-base16-base32/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/php-base16-base32/</guid>
+            <pubDate>Thu, 16 Jul 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[Base32 每次取 5 位，Base16 每次取 4 位。留一份当时写的 PHP 编解码函数。]]></description>
+            <content:encoded><![CDATA[<pre><code class="language-php">function base32_encode($input) {
+    $BASE32_ALPHABET = &#39;abcdefghijklmnopqrstuvwxyz234567&#39;;
+    $output = &#39;&#39;;
+    $v = 0;
+    $vbits = 0;
+
+    for ($i = 0, $j = strlen($input); $i &lt; $j; $i++) {
+        $v &lt;&lt;= 8;
+        $v += ord($input[$i]);
+        $vbits += 8;
+
+        while ($vbits &gt;= 5) {
+            $vbits -= 5;
+            $output .= $BASE32_ALPHABET[$v &gt;&gt; $vbits];
+            $v &amp;= ((1 &lt;&lt; $vbits) - 1);
+        }
+    }
+
+    if ($vbits &gt; 0) {
+        $v &lt;&lt;= (5 - $vbits);
+        $output .= $BASE32_ALPHABET[$v];
+    }
+
+    return $output;
+}
+function base32_decode($input) {
+    $output = &#39;&#39;;
+    $v = 0;
+    $vbits = 0;
+
+    for ($i = 0, $j = strlen($input); $i &lt; $j; $i++) {
+        $v &lt;&lt;= 5;
+        if ($input[$i] &gt;= &#39;a&#39; &amp;&amp; $input[$i] &lt;= &#39;z&#39;) {
+            $v += (ord($input[$i]) - 97);
+        } elseif ($input[$i] &gt;= &#39;2&#39; &amp;&amp; $input[$i] &lt;= &#39;7&#39;) {
+            $v += (24 + $input[$i]);
+        } else {
+            exit(1);
+        }
+
+        $vbits += 5;
+        while ($vbits &gt;= 8) {
+            $vbits -= 8;
+            $output .= chr($v &gt;&gt; $vbits);
+            $v &amp;= ((1 &lt;&lt; $vbits) - 1);
+        }
+    }
+    return $output;
+}
+
+function base16_encode($data)
+{
+    $result = &quot;&quot;;
+    $BASE_16_CHARS = array(&quot;0&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;, &quot;F&quot;);
+    for ($i = 0; $i &lt; strlen($data); $i++) {
+        $result .= $BASE_16_CHARS[(@ord($data[$i]) &amp; 0xf0) &gt;&gt; 4];
+        $result .= $BASE_16_CHARS[@ord($data[$i]) &amp; 0x0f];
+    }
+    return $result;
+}
+function base16_decode($data)
+{
+    $result = &quot;&quot;;
+    $len = strlen($data) / 2;
+    for ($i = 0; $i &lt; $len; $i++) {
+        $result .= chr(intval(substr($data, $i * 2, 2), 16));
+    }
+    return $result;
+}
+</code></pre>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>编程笔记</category>
+            <category>PHP</category>
+            <category>编码</category>
+        </item>
+        <item>
+            <title><![CDATA[在 Deepin 上使用 Anthy 日语输入法]]></title>
+            <link>https://hanako.me/posts/deepin-fcitx-anthy/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/deepin-fcitx-anthy/</guid>
+            <pubDate>Mon, 13 Jul 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[明明装好了 Anthy，怎么输入法列表里什么都没有？最后发现只差注销再登录。]]></description>
+            <content:encoded><![CDATA[<p>刚买的电脑，觉得Deepin好看就安装了Deepin，不过Linux毕竟是Linux，桌面的功能肯定是没有Windows完善，搜狗输入法能直接用deb软件包安装也是在中国政府支持国产操作系统的前提下，像日语输入法这种Win10下可以一键安装的到了Linux下就要用命令，Deepin自带的设置里也没有相关的选项……</p>
+<p>Deepin自带的输入法管理器是Fcitx，百度了一大圈，用 <code>sudo apt-get install fcitx-rime</code> 和 <code>sudo apt-get install fcitx-anthy</code> 装了半天没有反应，绝望地改语言为日语然后注销重启之后发现这两个输入法出现在了列表里。。。原谅我见识少，居然需要先注销。。。</p>
+<p>话说到底是谁告诉我Rime是日语输入法的。。。明明是台湾繁体。。。果断卸载</p>
+<h2>安装方法</h2>
+<ol>
+<li>启动终端。</li>
+<li>运行 <code>sudo apt-get install fcitx-anthy</code>，输入密码。</li>
+<li>注销用户，重新登录。</li>
+<li>在输入法菜单里找到 Anthy，启用。</li>
+</ol>
+<p><img src="/content-assets/deepin-fcitx-anthy/anthy.webp" alt="Anthy 输入日语时的候选词窗口"></p>
+<p>话说为什么日文输入法会用麒麟的皮肤……分からないな〜</p>
+<p>更新一下，这似乎是 Fcitx 的皮肤，找个 Fcitx 皮肤换了就好。</p>
+<p><a href="https://github.com/fcitx/fcitx-anthy/">Fcitx-Anthy 的 GitHub 主页</a></p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>Linux</category>
+            <category>Deepin</category>
+            <category>Fcitx</category>
+            <enclosure url="https://hanako.me/content-assets/deepin-fcitx-anthy/anthy.webp" length="0" type="image/webp"/>
+        </item>
+        <item>
+            <title><![CDATA[ThinkPHP 6 的 Db 类引用报错]]></title>
+            <link>https://hanako.me/posts/thinkphp-6-db-facade/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/thinkphp-6-db-facade/</guid>
+            <pubDate>Mon, 13 Jul 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[ThinkPHP 6 调用数据库时提示找不到 Db 类，在文件头引入对应的门面类。]]></description>
+            <content:encoded><![CDATA[<p>今天发现 ThinkPHP 出 6.0 了，马上 Composer 一套练练手。</p>
+<p>然而我发现数据库调用时总是出现 <code>Class &#39;app\controller\Db&#39; not found</code> 错误。</p>
+<p>经过多方查找，我的解决方法是在文件头处添加以下代码。</p>
+<pre><code class="language-php">use think\facade\Db;
+</code></pre>
+<p>即可解决问题。</p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>编程笔记</category>
+            <category>ThinkPHP</category>
+            <category>PHP</category>
+        </item>
+        <item>
+            <title><![CDATA[2020 年，我给 Nokia 8110 4G 刷了 GerdaOS]]></title>
+            <link>https://hanako.me/posts/nokia-8110-gerdaos/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/nokia-8110-gerdaos/</guid>
+            <pubDate>Tue, 16 Jun 2020 16:00:00 GMT</pubDate>
+            <description><![CDATA[从备份原系统、降级 Recovery 到开机时见到一只企鹅，记下香蕉机换上 GerdaOS 的过程。]]></description>
+            <content:encoded><![CDATA[<p>之前那个教程过于久远，于是决定重新写一篇。之后可能很少再玩 KaiOS 了，这大概是我倒数第二篇关于 KaiOS 的文章。最后一篇是关于 KaiOS 手机如何和谐上网。</p>
+<h2>导读</h2>
+<p><a href="https://gerda.tech/">GerdaOS</a> 是一个第三方 KaiOS ROM。它支持截屏、文件管理、安装第三方软件、开发者选项、调整 TTL、LTE 频段等，还加入了广告屏蔽。</p>
+<p>他们说「Install what you want, not they.」意味着你可以最大限度地定制你的香蕉机。</p>
+<p><strong>当时这个系统还处在 Alpha 阶段。刷机会删除所有数据，也会失去来自 HMD 官方的 OTA 更新。请务必提前备份。</strong></p>
+<h2>系统要求</h2>
+<ul>
+<li>一部正品 Nokia 8110 4G 香蕉机。</li>
+<li>一台电脑，最好运行 macOS 或 Linux。</li>
+<li>手机固件先升级到 V12 以上。</li>
+<li>一张 microSD 卡，可用空间至少 5 GB。</li>
+</ul>
+<h2>所需文件</h2>
+<ul>
+<li><code>v13recovery_gerdaos.img</code>，Recovery 镜像文件，重命名为 <code>recovery.img</code> 并放在存储卡根目录下。</li>
+<li>ADB 工具包和对应的 USB 驱动。</li>
+<li>Wallace 或 Wallace Toolbox，临时 Root 工具。</li>
+<li><code>Dumpall.zip</code>，备份工具。</li>
+<li><code>gerda-install-221edb8.zip</code>，GerdaOS 刷机包。</li>
+<li>OneKeyOmniSD，OmniSD 一键安装器。</li>
+</ul>
+<p>把镜像、工具包和刷机包放在存储卡根目录，方便后面在 Recovery 里找到它们。</p>
+<h2>重置提权</h2>
+<p>用 OneKeyOmniSD 安装 OmniSD，重置以后还要再部署一次。</p>
+<h2>临时 Root</h2>
+<ol>
+<li>打开刚刚安装的 OmniSD，选择 Wallace Toolbox 安装包并安装。</li>
+<li>安装完成后，启动 Wallace Toolbox。</li>
+<li>按 <code>1</code> 进行临时 Root，完成后关闭 Wallace Toolbox。</li>
+<li>如果无法正常 Root，试试 Wallace（不带后缀）。</li>
+</ol>
+<h2>降级 Recovery</h2>
+<p>执行之前，确保镜像已放在存储卡根目录下并重命名为 <code>recovery.img</code>。当时在终端里依次执行了这些命令，先备份，再写入。</p>
+<pre><code class="language-bash">adb shell
+busybox dd if=/dev/block/bootdevice/by-name/recovery of=/sdcard/recovery-backup.img bs=2048
+busybox dd if=/sdcard/recovery.img of=/dev/block/bootdevice/by-name/recovery
+mount -o remount,rw /system
+echo &#39;#!/system/bin/sh&#39; &gt; /system/bin/install-recovery.sh
+echo &#39;exit 0&#39; &gt;&gt; /system/bin/install-recovery.sh
+chown root:root /system/bin/install-recovery.sh
+chmod 750 /system/bin/install-recovery.sh
+sync
+mount -o remount,ro /system
+exit
+reboot
+</code></pre>
+<p>手机重启后正常进入系统，Recovery 降级完成。可以用 <code>adb reboot recovery</code> 重启到 Recovery，也可以在关机状态下同时按住电源键和音量上键。如果首行显示「Gerda Recovery」就安装成功了。</p>
+<h2>备份原有操作系统</h2>
+<ol>
+<li>重启进入 Recovery。</li>
+<li>选择 <code>Mount /system</code>（上下键选择，返回键确认）。</li>
+<li>选择 <code>Apply update from SD card</code>。</li>
+<li>选择 <code>dumpall.zip</code>。</li>
+<li>稍等一会儿，等 Recovery 重新弹出菜单后选择 <code>reboot system now</code>。</li>
+</ol>
+<p>至此，当前系统已经备份到存储卡的 <code>DUMPS</code> 文件夹下。</p>
+<h2>刷入刷机包</h2>
+<ol>
+<li>重启进入 Recovery。</li>
+<li>选择 <code>Mount /system</code>。</li>
+<li>选择 <code>Apply update from SD card</code>。</li>
+<li>选择 <code>gerda-install-702d409.zip</code>。</li>
+<li>等待 Recovery 菜单重新弹出。</li>
+<li>选择 <code>Wipe data/factory reset</code>，确认清空数据。</li>
+<li>选择 <code>reboot system now</code> 重启至系统。</li>
+</ol>
+<p>如果开机界面变成一只 Linux 企鹅和 GerdaOS 图标，就刷机成功了。现在可以通过自带的文件管理器安装第三方软件了！</p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>KaiOS</category>
+            <category>Nokia 8110</category>
+            <category>GerdaOS</category>
+            <category>Recovery</category>
+        </item>
+        <item>
+            <title><![CDATA[8110 4G 拨号盘代码]]></title>
+            <link>https://hanako.me/posts/nokia-8110-dial-codes/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/nokia-8110-dial-codes/</guid>
+            <pubDate>Thu, 29 Aug 2019 16:00:00 GMT</pubDate>
+            <description><![CDATA[把查看版本、开发者模式、测试模块、日志和来电自动应答的拨号代码放在一起。]]></description>
+            <content:encoded><![CDATA[<pre><code class="language-text">*#06# – 展示IMEI。
+*#0000# – 这个不用我多说了吧。
+*#0606# – 显示MEID。
+*#*#33284#*#* (*#*#debug#*#*) – 开发者模式。
+###2324# (###adbg#) – 启用/停用高通调试端口。
+*#8378269# (*#testbox#) or *#*#2637643#*#* (*#*#android#*#*) – 测试模式。
+*#*#372733#*#* (*#*#draped#*#*) or *#2886# (*#auto#) – KaiOS 测试模块。
+*#7223# (*#race#) – 内部系统版本。
+*#*#0574#*#* (*#*#0lri#*#*) – 日志管理器。
+*#573564# (*#jrdlog#) – T2M日志。
+*#091# – 启用来电自动应答。
+*#092# – 禁用来电自动应答。
+</code></pre>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>KaiOS</category>
+            <category>Nokia 8110</category>
+            <category>调试</category>
+        </item>
+        <item>
+            <title><![CDATA[修改 8110 开机画面]]></title>
+            <link>https://hanako.me/posts/nokia-8110-boot-splash/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/nokia-8110-boot-splash/</guid>
+            <pubDate>Sat, 27 Jul 2019 16:00:00 GMT</pubDate>
+            <description><![CDATA[把滑稽换成开机第一屏，结果碰上了意料之外的色差。]]></description>
+            <content:encoded><![CDATA[<p>感谢 GerdaOS 项目（Pris Project）提供方法，Hanako 简化并翻译。</p>
+<p>这个方法有点色差，暂时没找到解决办法。强迫症的同学们请善用 Photoshop 色相调整功能，找到适合自己的颜色。</p>
+<p>（我是用一张滑稽图片作为开机第一屏的，等效果出来……嗯，阿凡达滑稽，很有未来感，也挺好【雾）</p>
+<p>如果出现「找不到 <code>C:\…\splash.new.img</code>」之类的提示，是正常现象。</p>
+<h2>更换第一屏</h2>
+<p>当时用的是 Windows，Linux 的朋友们可以参考 <code>splash.bat</code> 的内容。</p>
+<ol>
+<li>解压修改工具。</li>
+<li>将图片调整为高 320 像素、宽 240 像素。</li>
+<li>把图片改名为 <code>splash.png</code>，与修改工具放在同一目录下。插入手机，启用开发者模式。</li>
+<li>运行 <code>splash.bat</code>。</li>
+<li>修改完成后，手机会自动重启。</li>
+<li>如果出错或想换回来，使用恢复工具 <code>splash_reset.bat</code>。</li>
+</ol>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>KaiOS</category>
+            <category>Nokia 8110</category>
+            <category>GerdaOS</category>
+        </item>
+        <item>
+            <title><![CDATA[让香蕉机快一点的几次尝试]]></title>
+            <link>https://hanako.me/posts/nokia-8110-performance/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/nokia-8110-performance/</guid>
+            <pubDate>Thu, 06 Jun 2019 16:00:00 GMT</pubDate>
+            <description><![CDATA[调 CPU、改双卡设置、试网络缓冲区，最后发现加上 512 MB 虚拟内存反而更慢了。]]></description>
+            <content:encoded><![CDATA[<p>感谢 Luxferre、speeduploop 等大神提供的各种小技巧。当时我的香蕉机已经取得 Root 权限，电脑也装好了 ADB 工具包和驱动。</p>
+<h2>调整 CPU 调度</h2>
+<p>运行 <code>adb pull /data/opt/init</code>。如果提示文件不存在，就手动在当前目录下创建名为 <code>init</code> 的文件（没有扩展名！），首行写 <code>#!/system/bin/sh</code>。</p>
+<p>用文本编辑器把下面几行放在 <code>init</code> 文件的首行之后。</p>
+<pre><code class="language-bash">echo &#39;96&#39;      &gt; /sys/devices/system/cpu/cpufreq/interactive/target_loads
+echo &#39;1094400&#39; &gt; /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq
+echo &#39;24&#39;      &gt; /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load
+</code></pre>
+<p>保存，传回手机，等手机重启即可。</p>
+<pre><code class="language-bash">adb push init /data/opt/init
+adb shell
+chmod +x /data/opt/init
+exit
+adb reboot
+</code></pre>
+<h2>启用双卡显示 4G</h2>
+<p>实际还是 4G + 2G，硬件硬伤。</p>
+<pre><code class="language-bash">adb shell setprop persist.moz.ril.0.network_types gsm,wcdma,lte
+adb shell setprop persist.moz.ril.1.network_types gsm,wcdma,lte
+adb reboot
+</code></pre>
+<h2>禁用和恢复 SIM2</h2>
+<pre><code class="language-bash">#禁用SIM2
+adb shell setprop persist.radio.multisim.config none
+adb reboot
+
+#恢复SIM2
+adb shell setprop persist.radio.multisim.config dsds
+adb shell setprop persist.moz.ril.0.network_types gsm,wcdma,lte
+adb shell setprop persist.moz.ril.1.network_types gsm,wcdma,lte
+adb reboot
+</code></pre>
+<h2>调整网络缓冲区</h2>
+<pre><code class="language-bash">adb shell setprop persist.net.tcp.buffersize.wifi 524288,1048576,2097152,524288,1048576,2097152
+adb shell setprop persist.net.tcp.buffersize.umts 6144,87380,1048576,6144,87380,524288
+adb shell setprop persist.net.tcp.buffersize.gprs 6144,87380,1048576,6144,87380,524288
+adb shell setprop persist.net.tcp.buffersize.edge 6144,87380,524288,6144,16384,262144
+adb shell setprop persist.net.tcp.buffersize.hspa 6144,87380,524288,6144,16384,262144
+adb shell setprop persist.net.tcp.buffersize.lte 524288,1048576,2097152,524288,1048576,2097152
+adb shell setprop persist.net.tcp.buffersize.evdo 6144,87380,1048576,6144,87380,1048576
+adb reboot
+</code></pre>
+<h2>启用虚拟内存</h2>
+<p><strong>实际测试下来反而拖慢了手机速度。</strong> 主要是存储器实在太烂了。</p>
+<p>先创建一个 512 MB 的交换文件，这样就是 512 MB RAM 加 512 MB 虚拟内存。</p>
+<pre><code class="language-bash">adb shell
+mount -o remount,rw /system
+mount -o remount,rw /data
+busybox mkdir /data/opt
+busybox dd if=/dev/zero of=/data/opt/swapfile bs=1024 count=524288
+busybox mkswap /data/opt/swapfile
+exit
+</code></pre>
+<p>按第一节的方式导出 <code>init</code> 文件，在首行后加入以下两行。</p>
+<pre><code class="language-bash">swapon /data/opt/swapfile
+swapoff /dev/block/zram0
+</code></pre>
+<p>最后再把 <code>init</code> 文件传回手机，重启。</p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>KaiOS</category>
+            <category>Nokia 8110</category>
+            <category>ADB</category>
+            <category>Linux</category>
+        </item>
+        <item>
+            <title><![CDATA[8110 恢复官方系统]]></title>
+            <link>https://hanako.me/posts/nokia-8110-stock-system/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/nokia-8110-stock-system/</guid>
+            <pubDate>Mon, 03 Dec 2018 16:00:00 GMT</pubDate>
+            <description><![CDATA[只恢复 system 分区和完全恢复有什么区别？记下当时在 Recovery 里用过的两种方法。]]></description>
+            <content:encoded><![CDATA[<p>如果自己有备份，也可使用备份的文件，用户数据为 <code>userdata.img</code>。</p>
+<h2>仅恢复系统</h2>
+<p>这种方法不会恢复开机画面和 Recovery。当时如果需要 OTA 更新，就得完全恢复。</p>
+<ol>
+<li>准备 <code>RestoreSystem_signed.zip</code> 和所需版本镜像的 <code>system.img</code>。</li>
+<li>将两个文件放在 SD 卡根目录下。</li>
+<li>重启至 Recovery。</li>
+<li>选择 <code>Mount /system</code>。</li>
+<li>选择 <code>Apply update from SDcard</code>。</li>
+<li>选择 <code>RestoreSystem_signed.zip</code>。</li>
+<li>重启。</li>
+</ol>
+<p>如果需要 V13，刷完后在 Recovery 中按照上述步骤安装 <code>update_XX_13.zip</code>。</p>
+<h2>完全恢复</h2>
+<ol>
+<li>准备 <code>4bash.zip</code>、<code>bash4zip.sh</code> 以及所需版本的镜像。</li>
+<li>将前两个文件放在 SD 卡根目录下，镜像放在 SD 卡的 <code>dumps</code> 目录里。没有这个目录就先新建。</li>
+<li>用文本编辑器打开 <code>bash4zip.sh</code>，按实际分区名逐行添加写入命令。文件名区分大小写。</li>
+</ol>
+<pre><code class="language-bash">/tmp/busybox dd if=/sdcard/dumps/文件名.img of=/dev/block/bootdevice/by-name/文件名
+</code></pre>
+<p>重启至 Recovery，依次选择 <code>Mount /system</code>、<code>Apply update from SDcard</code> 和 <code>4bash.zip</code>，完成后重启。</p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>KaiOS</category>
+            <category>Nokia 8110</category>
+            <category>Recovery</category>
+        </item>
+        <item>
+            <title><![CDATA[为什么 8110 终端和浏览器的域名解析表现不同]]></title>
+            <link>https://hanako.me/posts/nokia-8110-cli-dns/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/nokia-8110-cli-dns/</guid>
+            <pubDate>Thu, 08 Nov 2018 16:00:00 GMT</pubDate>
+            <description><![CDATA[同一部手机上，浏览器能上网，命令行程序却解析不了域名。我给 CLI 单独配了 DNS。]]></description>
+            <content:encoded><![CDATA[<p>有时候我们需要借助 CLI 程序来让香蕉机实现更高级的功能（比如发推等），然鹅用的时候却发现无法解析域名。</p>
+<p>当时我这台 8110 上，命令行程序没有可用的 DNS 配置。改下面这个文件不会修改 Gecko 使用的 DNS，浏览器依然走运营商的 DNS。</p>
+<ol>
+<li>先确认手机已经有 Root 权限。</li>
+<li>用文本编辑器创建 <code>resolv.conf</code>。</li>
+<li>在文件中写入下面这两行。我习惯用阿里 DNS 啦，各位有自己的喜好也可以换。</li>
+</ol>
+<pre><code class="language-text">nameserver 223.5.5.5
+nameserver 223.6.6.6
+</code></pre>
+<p>最后把 <code>resolv.conf</code> 复制到手机的 <code>/system/etc/</code> 下。</p>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>KaiOS</category>
+            <category>Nokia 8110</category>
+            <category>DNS</category>
+            <category>Linux</category>
+        </item>
+        <item>
+            <title><![CDATA[香蕉机早期 Root 方法]]></title>
+            <link>https://hanako.me/posts/nokia-8110-bootstrap/</link>
+            <guid isPermaLink="false">https://hanako.me/posts/nokia-8110-bootstrap/</guid>
+            <pubDate>Thu, 30 Aug 2018 16:00:00 GMT</pubDate>
+            <description><![CDATA[在还没换 GerdaOS 的时候，我用存储卡和 Recovery 给香蕉机装过一个引导包。]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p>这篇教程已经过时，仅作存档。刷机有风险，务必备份好数据。当时这一步会让手机失去 HMD 官方的 OTA 更新。</p>
+</blockquote>
+<p>这个教程适用于不想刷 <a href="/posts/nokia-8110-gerdaos/">GerdaOS</a>，又需要在 <code>adb shell</code> 中使用 Root 权限的同学。</p>
+<ol>
+<li>如果已经升级到 V13 系统，先降级 Recovery。</li>
+<li>把 <code>bootstrapon.zip</code> 放在存储卡根目录下。</li>
+<li>进入 Recovery，选中 <code>Apply update from SD Card</code>。</li>
+<li>选择 <code>bootstrapon.zip</code>，等待完成。</li>
+<li>选择 <code>Reboot system now</code> 重启。</li>
+</ol>
+]]></content:encoded>
+            <author>Hanako</author>
+            <category>随便折腾</category>
+            <category>KaiOS</category>
+            <category>Nokia 8110</category>
+            <category>ADB</category>
+            <category>Recovery</category>
         </item>
     </channel>
 </rss>
