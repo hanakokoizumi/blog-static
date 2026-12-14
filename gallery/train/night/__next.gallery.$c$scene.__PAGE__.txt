@@ -1,5 +1,5 @@
 1:"$Sreact.fragment"
-2:I[835308,["/_next/static/chunks/1ckfhx3bp8j18.js","/_next/static/chunks/2435x6fwojo5e.js","/_next/static/chunks/379qydp9ft_a6.js","/_next/static/chunks/2jsn357hv841n.js"],"OutletBoundary"]
+2:I[835308,["/_next/static/chunks/2m0vvl32fd9lt.js","/_next/static/chunks/2435x6fwojo5e.js","/_next/static/chunks/2nyvvew49vbbm.js","/_next/static/chunks/2jsn357hv841n.js"],"OutletBoundary"]
 3:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[null,null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"Y5WsYxSSCS0BZwSs5_UCC"}
+0:{"rsc":["$","$1","c",{"children":[null,null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"tDOtCvwE9g61WAKbEKLPe"}
 4:null
