@@ -4,7 +4,7 @@
         <title>Hanako Blog</title>
         <link>https://hanako.me/</link>
         <description>Hanako 的小自留地～</description>
-        <lastBuildDate>Mon, 14 Dec 2026 08:12:39 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 08:43:22 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Next.js + feed</generator>
         <language>zh-CN</language>
@@ -83,11 +83,11 @@
 <blockquote>
 <p>不知道什么情况，我的模块在不开启 UAC 的情况下，对方会听到吱吱的噪音，非常影响通话。</p>
 </blockquote>
-<pre><code class="language-text">AT+QCFG=&quot;usbcfg&quot;,0x2C7C,0x0125,1,1,1,1,1,0,1
+<pre><code class="language-log">AT+QCFG=&quot;usbcfg&quot;,0x2C7C,0x0125,1,1,1,1,1,0,1
 </code></pre>
 <p>倒数第二个参数是启用 adb，倒数第一个参数是启用 UAC。</p>
 <p>激活之后可以通过 <code>adb devices</code> 或 <code>aplay -L</code> 查看有没有一个android设备。</p>
-<pre><code class="language-text">root@ayaka:~# adb devices
+<pre><code class="language-shellsession">root@ayaka:~# adb devices
 List of devices attached
 (no serial number)  device
 
@@ -140,11 +140,11 @@ usbstream:CARD=Android
 <p>官方网站的 ISO 是 Issabel 4，系统是 CentOS 7，我选择在纯净的 Debian 11 上安装 IssabelPBX 2。</p>
 <h3><strong>安装本体</strong></h3>
 <p>官方提供了安装脚本，一行命令解决：</p>
-<pre><code class="language-text">curl http://repo.issabel.org/install-debian-install_amp | bash
+<pre><code class="language-bash">curl http://repo.issabel.org/install-debian-install_amp | bash
 </code></pre>
 <p>该脚本会安装 Issabel 和 Asterisk 16 及其相关依赖，Issabel 默认占用 80 端口和 443 端口，请保持畅通，安装后可修改。</p>
 <h3><strong>安装移远驱动</strong></h3>
-<pre><code class="language-text">git clone https://github.com/IchthysMaranatha/asterisk-chan-quectel
+<pre><code class="language-bash">git clone https://github.com/IchthysMaranatha/asterisk-chan-quectel
 cd asterisk-chan-quectel
 
 ./bootstrap
@@ -155,14 +155,14 @@ make install
 cp uac/quectel.conf /etc/asterisk
 </code></pre>
 <p>编辑 <code>/etc/asterisk/quectel.conf</code>，将最后四行的注释去掉：</p>
-<pre><code class="language-text">[quectel0]
+<pre><code class="language-ini">[quectel0]
 audio=/dev/ttyUSB1                       ; tty port for Audio, set as ttyUSB4 for Simcom if no other dev present
 data=/dev/ttyUSB2                        ; tty port for AT commands;no default value
 quec_uac=1                              ; Uncomment line if using UAC mode
 alsadev=hw:CARD=Android,DEV=0           ; Uncomment if using UAC, set device name or index as reqd
 </code></pre>
 <p>编辑 <code>/etc/asterisk/extensions_custom.conf</code> ，添加以下内容：</p>
-<pre><code class="language-text">[incoming-mobile]
+<pre><code class="language-ini">[incoming-mobile]
 exten =&gt; sms,1,Verbose(Incoming SMS from ${CALLERID(num)} ${BASE64_DECODE(${SMS_BASE64})})
 ;store
 exten =&gt; sms,n,System(echo &#39;${STRFTIME(${EPOCH},,%Y-%m-%d %H:%M:%S)} - ${QUECTELNAME} - ${CALLERID(num)}: ${BASE64_DECODE(${SMS_BASE64})}&#39; &gt;&gt; /var/log/asterisk/sms.txt)
@@ -182,7 +182,7 @@ exten =&gt; _.,n,Goto(from-trunk,${EXTEN},1)
 </blockquote>
 <h3><strong>设备权限配置</strong></h3>
 <p><code>asterisk</code> 用户默认没有访问 <code>/dev/ttyUSB*</code> 的权限。通过 <code>stat /dev/ttyUSB2</code> 命令可以看到这些设备属于 <code>dialout</code> 组：</p>
-<pre><code class="language-text">root@ayaka:~# stat /dev/ttyUSB2
+<pre><code class="language-shellsession">root@ayaka:~# stat /dev/ttyUSB2
   文件：/dev/ttyUSB2
   大小：0          块：0          IO 块：4096   字符特殊文件
 设备：5h/5d    Inode：479         硬链接：1     设备类型：bc,2
@@ -459,7 +459,7 @@ fakeroot-aarch64-linux-gnu.conf
 </code></pre>
 <p>都是硬件虚拟化，虚拟处理器都是一样的，魔改一番或许有戏。</p>
 <h2>魔改工程</h2>
-<pre><code class="language-text">&gt; file rosetta
+<pre><code class="language-shellsession">&gt; file rosetta
 rosetta: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, BuildID[xxHash]=be14a432992ecdeb, stripped
 </code></pre>
 <p>把 rosetta elf 丢进 IDA 溜达溜达。<del>请无视这个 Windows，都怪某 Hackergame</del></p>
@@ -1040,7 +1040,7 @@ while True:
 <h3>唯快不破</h3>
 <p>翻 GitHub 翻到个 <a href="https://github.com/nccgroup/idahunt">idahunt</a> ，可以全自动生成 .idb 或 .i64 文件。缺点是<strong>需要手动修改脚本中的 IDA 安装目录</strong>。</p>
 <p>bindiff.exe 有 CLI 界面，可以自动将目录中的 .idb 或 .i64 转换为 BinExport，并比较后输出文本比较日志。</p>
-<pre><code class="language-text">PS C:\Program Files\BinDiff\bin&gt; .\bindiff.exe --help
+<pre><code class="language-powershell">PS C:\Program Files\BinDiff\bin&gt; .\bindiff.exe --help
 bindiff.exe: Find similarities and differences in disassembled code.
 Usage: bindiff.exe [OPTION] DIRECTORY
     --output_format (comma-separated list of output formats: log (text file),
@@ -1160,7 +1160,7 @@ if &#39;flag&#39; in data:
             <content:encoded><![CDATA[<p><code>lsusb</code> 和 <code>sudo lshw</code> 可看到摄像头。</p>
 <p>修复摄像头设备权限即可。老 Ubuntu 了。</p>
 <p>用 <code>ls -l /dev/video*</code> 查看权限如下。</p>
-<pre><code class="language-text">crw-rw----+ 1 root video 81, 0 11月 12 23:35 /dev/video0
+<pre><code class="language-log">crw-rw----+ 1 root video 81, 0 11月 12 23:35 /dev/video0
 crw-rw----+ 1 root video 81, 1 11月 12 23:35 /dev/video1
 </code></pre>
 <p>当时执行了这两条命令。</p>
@@ -1168,7 +1168,7 @@ crw-rw----+ 1 root video 81, 1 11月 12 23:35 /dev/video1
 sudo chmod 666 /dev/video*
 </code></pre>
 <p>打开浏览器测试，可以识别了。修复后权限如下。</p>
-<pre><code class="language-text">crw-rw-rw-+ 1 root video 81, 0 11月 12 23:35 /dev/video0
+<pre><code class="language-log">crw-rw-rw-+ 1 root video 81, 0 11月 12 23:35 /dev/video0
 crw-rw-rw-+ 1 root video 81, 1 11月 12 23:35 /dev/video1
 </code></pre>
 ]]></content:encoded>
@@ -1724,7 +1724,7 @@ binding.status.text = isEnabled()
             <pubDate>Fri, 25 Dec 2020 16:00:00 GMT</pubDate>
             <description><![CDATA[在 Windows 10 和 JDK 14 上，用同一段 Hello World 对比修改 kotlinc.bat 前后的输出。]]></description>
             <content:encoded><![CDATA[<p>在 JDK 14.0.2 和 Windows 10 下使用 <code>kotlinc</code> 时，会看到这么一条警告。</p>
-<pre><code class="language-text">Java HotSpot(TM) 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+<pre><code class="language-log">Java HotSpot(TM) 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
 </code></pre>
 <p>原来是旧版编译器的启动脚本还在用 JDK 13 就已经弃用的参数。</p>
 <ol>
@@ -1854,7 +1854,7 @@ int main(){
             <pubDate>Tue, 18 Aug 2020 16:00:00 GMT</pubDate>
             <description><![CDATA[在目录背景的右键菜单里加上「使用 Windows Terminal 打开」。]]></description>
             <content:encoded><![CDATA[<p>将以下注册表文件导入注册表。</p>
-<pre><code class="language-text">Windows Registry Editor Version 5.00
+<pre><code class="language-reg">Windows Registry Editor Version 5.00
 
 [HKEY_CLASSES_ROOT\Directory\Background\shell\WindowsTerminal]
 @=&quot;使用 Windows &amp;Terminal 打开&quot;
@@ -2100,7 +2100,7 @@ return [
             <pubDate>Thu, 16 Jul 2020 16:00:00 GMT</pubDate>
             <description><![CDATA[从 int 换到 timestamp 时报了 1064，找了半天保留字，最后才注意到表单里的 11。]]></description>
             <content:encoded><![CDATA[<p>今天把 MySQL 的数据类型从 <code>int</code> 改为 <code>timestamp</code> 的时候遇到了以下错误。</p>
-<pre><code class="language-text">#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near &#39;(11) NOT NULL&#39; at line 1
+<pre><code class="language-log">#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near &#39;(11) NOT NULL&#39; at line 1
 </code></pre>
 <p>网上教程都说我在名称里使用了保留字，可是我翻来覆去看了半天——不可能有保留字啊！</p>
 <p>直到我看到了 11……</p>
@@ -2327,7 +2327,7 @@ reboot
             <guid isPermaLink="false">https://hanako.me/posts/nokia-8110-dial-codes/</guid>
             <pubDate>Thu, 29 Aug 2019 16:00:00 GMT</pubDate>
             <description><![CDATA[把查看版本、开发者模式、测试模块、日志和来电自动应答的拨号代码放在一起。]]></description>
-            <content:encoded><![CDATA[<pre><code class="language-text">*#06# – 展示IMEI。
+            <content:encoded><![CDATA[<pre><code class="language-log">*#06# – 展示IMEI。
 *#0000# – 这个不用我多说了吧。
 *#0606# – 显示MEID。
 *#*#33284#*#* (*#*#debug#*#*) – 开发者模式。
@@ -2494,7 +2494,7 @@ swapoff /dev/block/zram0
 <li>用文本编辑器创建 <code>resolv.conf</code>。</li>
 <li>在文件中写入下面这两行。我习惯用阿里 DNS 啦，各位有自己的喜好也可以换。</li>
 </ol>
-<pre><code class="language-text">nameserver 223.5.5.5
+<pre><code class="language-log">nameserver 223.5.5.5
 nameserver 223.6.6.6
 </code></pre>
 <p>最后把 <code>resolv.conf</code> 复制到手机的 <code>/system/etc/</code> 下。</p>
