@@ -1,3 +1,3 @@
-:HL["/_next/static/chunks/1asokj0e8945s.css","style"]
+:HL["/_next/static/chunks/1vgew5f-rtae2.css","style"]
 :HL["/_next/static/chunks/3zsglhpp8hsjc.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"tags","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"Windows","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"v2KS0VH-gqZhligb6lUAC"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"tags","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"Windows","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"6w83jcXdGlSrxJXYQoCB5"}
